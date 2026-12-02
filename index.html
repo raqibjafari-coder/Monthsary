@@ -3,191 +3,938 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy 1 Year & 6 Monthsary ❤️</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Playfair Display, Cormorant Garamond, and Plus Jakarta Sans / Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        parchment: '#F4EFE6',
+                        sage: {
+                            light: '#D9E4D7',
+                            DEFAULT: '#7C9473',
+                            dark: '#4A5D45',
+                            deep: '#243628'
+                        },
+                        blush: {
+                            light: '#F9ECEC',
+                            DEFAULT: '#E8C5C5',
+                            dark: '#C98A8A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
+        /* Custom animations and soft sunlit morning garden atmosphere */
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #fff5f7;
-            color: #4a3b3e;
+            background: radial-gradient(circle at 50% 42%, #FFFDF9 0%, #F4F7F1 55%, #F7EFE8 100%);
             overflow-x: hidden;
         }
-        h1, h2, h3, .serif-font {
-            font-family: 'Playfair Display', serif;
+
+        /* Gentle breeze sway for the Lily of the Valley */
+        @keyframes gentleSway {
+            0%, 100% {
+                transform: rotate(-1.8deg) translateY(0px);
+            }
+            50% {
+                transform: rotate(2.2deg) translateY(-3px);
+            }
         }
-        @keyframes float {
-            0% { transform: translateY(0vh) translateX(0vw) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.8; }
-            90% { opacity: 0.8; }
-            100% { transform: translateY(-100vh) translateX(10vw) rotate(360deg); opacity: 0; }
+
+        @keyframes bellRing {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(3.5deg); }
+            75% { transform: rotate(-3deg); }
         }
-        .floating-heart {
-            position: fixed;
-            bottom: -10vh;
-            color: #ffb6c1;
-            animation: float 8s linear infinite;
-            z-index: 0;
-            pointer-events: none;
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                filter: drop-shadow(0 8px 18px rgba(74, 93, 69, 0.16)) drop-shadow(0 2px 6px rgba(124, 148, 115, 0.14));
+            }
+            50% {
+                filter: drop-shadow(0 12px 26px rgba(124, 148, 115, 0.28)) drop-shadow(0 4px 10px rgba(212, 168, 106, 0.18));
+            }
+        }
+
+        @keyframes bloomBurst {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.08) rotate(2deg); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes softFadePulse {
+            0%, 100% { opacity: 0.85; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-3px); }
+        }
+
+        .flower-sway {
+            transform-origin: 50% 92%;
+            animation: gentleSway 6.5s ease-in-out infinite;
+        }
+
+        .flower-glow {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        .flower-wrapper:hover .flower-glow {
+            filter: drop-shadow(0 14px 32px rgba(124, 148, 115, 0.36)) drop-shadow(0 4px 12px rgba(201, 138, 138, 0.22));
+        }
+
+        .flower-wrapper:hover .bell-blossom {
+            animation: bellRing 1.8s ease-in-out infinite;
+        }
+
+        .bloom-active {
+            animation: bloomBurst 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .prompt-float {
+            animation: softFadePulse 3.2s ease-in-out infinite;
+        }
+
+        /* Letter card soft shadow */
+        .letter-shadow {
+            box-shadow: 0 20px 50px -12px rgba(36, 54, 40, 0.14), 0 6px 18px -4px rgba(74, 93, 69, 0.08);
+        }
+
+        /* Custom subtle scrollbar inside modal */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(244, 239, 230, 0.5);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(124, 148, 115, 0.35);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(124, 148, 115, 0.6);
         }
     </style>
 </head>
-<body class="relative selection:bg-rose-200">
+<body class="min-h-screen text-sage-deep font-serif antialiased selection:bg-blush selection:text-sage-deep relative">
 
-    <!-- Floating Background Hearts Container -->
-    <div id="hearts-container"></div>
+    <!-- Ambient Canvas for Sunlight Motes, Golden Sparkles, and Floating Petals -->
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
 
-    <!-- HERO SECTION -->
-    <header class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 z-10">
-        <div class="absolute inset-0 bg-[radial-gradient(#ffccd5_1px,transparent_1px)] [background-size:24px_24px] opacity-40"></div>
-        <div class="relative z-10 max-w-2xl mx-auto">
-            <span class="inline-block py-1 px-4 rounded-full bg-rose-100 text-rose-600 text-sm font-semibold tracking-wider uppercase mb-6 shadow-sm">
-                ✨ 1 Year & 6 Monthsary ✨
-            </span>
-            <h1 class="text-5xl md:text-7xl font-bold text-slate-800 tracking-tight mb-6">
-                To My Dearest <span class="text-rose-600 italic">Izzah</span>
-            </h1>
-            <p class="text-lg md:text-xl text-slate-600 leading-relaxed mb-10">
-                Every second with you is a blessing. Thank you for filling my life with endless warmth, love, and joy.
-            </p>
-            <div class="flex justify-center gap-4">
-                <a href="#timeline" class="bg-rose-600 hover:bg-rose-700 text-white font-medium px-8 py-3.5 rounded-full shadow-lg shadow-rose-600/30 transition duration-300">
-                    Our Memories 🤍
-                </a>
-                <a href="#letter" class="bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-medium px-8 py-3.5 rounded-full shadow-sm transition duration-300">
-                    Read My Letter 💌
-                </a>
-            </div>
+    <!-- Subtle Top Bar with Customize & Save Trigger -->
+    <header class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 sm:px-8 py-4 pointer-events-none">
+        <div class="text-xs sm:text-sm tracking-[0.2em] uppercase text-[#4F6353] font-medium font-sans pointer-events-auto select-none">
+            1 Year &amp; 7 Months
+        </div>
+        <div class="flex items-center gap-2 pointer-events-auto">
+            <button id="openCustomizeDirectBtn" type="button"
+                class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/80 hover:bg-white text-sage-deep border border-sage/30 shadow-xs backdrop-blur-md transition-all text-xs sm:text-sm font-sans cursor-pointer"
+                title="Customize your wording and export a ready-to-share HTML file">
+                <svg class="w-3.5 h-3.5 text-sage-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                </svg>
+                <span>Customize &amp; Save</span>
+            </button>
         </div>
     </header>
 
-    <!-- MEMORY TIMELINE -->
-    <section id="timeline" class="py-20 px-4 max-w-5xl mx-auto relative z-10">
-        <div class="text-center mb-16">
-            <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-3">Our Memories Timeline</h2>
-            <p class="text-slate-500">Highlights of our journey over the last 1 year & 6 months</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Card 1 -->
-            <div class="bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-xl shadow-rose-900/5 border border-rose-100 flex flex-col justify-between">
-                <div>
-                    <img src="memory1.jpeg" alt="Memory 1" class="w-full h-56 object-cover rounded-2xl mb-4 border border-rose-100" />
-                    <span class="text-xs font-bold tracking-widest text-rose-600 uppercase"> • The Beginning</span>
-                    <h3 class="text-2xl font-bold text-slate-800 mt-1 mb-2">Where It All Started</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        "The moment that started our journey together ❤️."
-                    </p>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-xl shadow-rose-900/5 border border-rose-100 flex flex-col justify-between">
-                <div>
-                    <img src="memory2.jpeg" alt="Memory 2" class="w-full h-56 object-cover rounded-2xl mb-4 border border-rose-100" />
-                    <span class="text-xs font-bold tracking-widest text-rose-600 uppercase">1 Year Anniversary</span>
-                    <h3 class="text-2xl font-bold text-slate-800 mt-1 mb-2">365 Days of Joy</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        "Celebrating 365 days of unconditional love, late night chats, and endless laughs."
-                    </p>
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-xl shadow-rose-900/5 border border-rose-100 flex flex-col justify-between">
-                <div>
-                    <img src="memory3.jpeg" alt="Memory 3" class="w-full h-56 object-cover rounded-2xl mb-4 border border-rose-100" />
-                    <span class="text-xs font-bold tracking-widest text-rose-600 uppercase">Today • 1 Year & 6 Months</span>
-                    <h3 class="text-2xl font-bold text-slate-800 mt-1 mb-2">18 Monthsary</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        "Looking back with gratitude and looking forward to thousands more days together."
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SPECIAL LEON S. KENNEDY SECTION -->
-    <section class="py-16 px-4 max-w-2xl mx-auto relative z-10 text-center">
-        <div class="bg-white/90 backdrop-blur-md p-8 rounded-3xl shadow-xl shadow-rose-900/5 border border-rose-100">
-            <span class="text-xs font-bold tracking-widest text-rose-600 uppercase">Special Appearance</span>
-            <h2 class="text-3xl font-bold text-slate-800 mt-1 mb-4">Leon S. Kennedy Approved 🧥🔥</h2>
-            
-            <div class="w-full h-72 bg-rose-50 rounded-2xl overflow-hidden mb-4 border border-rose-100">
-                <img src="leon.jpg" alt="Leon S. Kennedy" class="w-full h-full object-cover" />
-            </div>
-            
-            <p class="text-slate-600 text-sm italic">
-                "Even through a zombie apocalypse, this love hits different."
+    <!-- Main Landing Stage: The Interactive Lily of the Valley & Revealed Love Letter -->
+    <main id="flowerStage" class="min-h-screen flex flex-col items-center justify-center px-4 py-20 relative z-20 transition-all duration-700">
+        
+        <!-- Soft Poetic Intro Quote -->
+        <div class="text-center max-w-md mx-auto mb-2 sm:mb-4 transition-opacity duration-500">
+            <p id="displayTopQuote" class="italic text-[#4F6353] text-lg sm:text-xl tracking-wide">
+                “19 months of happiness with you...”
             </p>
         </div>
-    </section>
 
-    <!-- LOVE LETTER SECTION -->
-    <section id="letter" class="py-20 px-4 max-w-3xl mx-auto relative z-10">
-        <div class="text-center mb-12">
-            <h2 class="text-4xl font-bold text-slate-800 mb-2">A Special Letter For You</h2>
-            <p class="text-slate-500">Your monthsary letter</p>
-        </div>
-
-        <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl shadow-rose-900/5 border border-rose-100 relative">
-            <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-rose-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg">
-                💌
-            </div>
+        <!-- Clickable Lily of the Valley Illustration Container -->
+        <button id="lilyButton" type="button" aria-label="Tap the Lily of the Valley to open your monthsary letter"
+            class="flower-wrapper group relative flex flex-col items-center justify-center focus:outline-none cursor-pointer p-3 sm:p-5 rounded-3xl transition-transform duration-500 active:scale-95">
             
-            <div class="mt-4 space-y-6 text-slate-700 leading-relaxed text-lg">
-                <h3 class="text-3xl font-serif text-rose-600 italic font-normal text-center mb-6">My Dearest Princess,</h3>
-                
-                <p>
-                    Happy 1 Year and 6 Monthsary baby! To more laughter, goofy and sweet memories we made until we reach our dream being marry.
-                </p>
-                
-                <p>
-                    Thank u for being there with me in every moment of my life during my happy time, struggles and even when i feel like i lost my path. U always there for me and im grateful that u are here with me ❤️!
-                </p>
-                
-                <p>
-                    I love u with all my heart ❤️❤️
-                </p>
+            <!-- Soft Morning Sunbeam Halo behind the flower -->
+            <div class="absolute inset-6 rounded-full bg-gradient-to-tr from-sage-light/45 via-amber-100/50 to-blush-light/45 blur-2xl group-hover:scale-110 transition-transform duration-700 pointer-events-none"></div>
 
-                <div class="pt-6 text-right font-serif text-rose-600 text-xl italic">
-                    Forever & Always Yours ❤️
+            <!-- Delicate Custom SVG Illustration of Lily of the Valley -->
+            <div id="flowerGraphic" class="flower-sway flower-glow relative w-60 sm:w-72 md:w-80 h-auto select-none">
+                <svg viewBox="0 0 400 480" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Lush Botanical Leaf Gradients -->
+                        <linearGradient id="leafLeftGrad" x1="0%" y1="100%" x2="80%" y2="0%">
+                            <stop offset="0%" stop-color="#486344" />
+                            <stop offset="50%" stop-color="#6F8F67" />
+                            <stop offset="100%" stop-color="#9EB994" />
+                        </linearGradient>
+                        <linearGradient id="leafRightGrad" x1="100%" y1="100%" x2="20%" y2="0%">
+                            <stop offset="0%" stop-color="#3E573B" />
+                            <stop offset="55%" stop-color="#63825C" />
+                            <stop offset="100%" stop-color="#93AE89" />
+                        </linearGradient>
+                        <linearGradient id="leafBackGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+                            <stop offset="0%" stop-color="#364C34" />
+                            <stop offset="100%" stop-color="#5E7B57" />
+                        </linearGradient>
+                        <!-- Stem Gradient -->
+                        <linearGradient id="stemGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#4A6344" />
+                            <stop offset="60%" stop-color="#76966C" />
+                            <stop offset="100%" stop-color="#9CB892" />
+                        </linearGradient>
+                        <!-- Warm Pearl / Alabaster Blossom Gradient for Crisp Contrast on Light Backdrop -->
+                        <radialGradient id="bellGrad" cx="36%" cy="28%" r="72%">
+                            <stop offset="0%" stop-color="#FFFFFF" />
+                            <stop offset="55%" stop-color="#FAF7F0" />
+                            <stop offset="100%" stop-color="#EAE3D5" />
+                        </radialGradient>
+                        <!-- Soft Inner Blossom Shadow & Glow -->
+                        <radialGradient id="bellInnerGrad" cx="50%" cy="80%" r="55%">
+                            <stop offset="0%" stop-color="#DDE2BE" />
+                            <stop offset="100%" stop-color="#EDE7D8" />
+                        </radialGradient>
+                        <!-- Crisp Bell Shadow Filter -->
+                        <filter id="bellShadow" x="-20%" y="-20%" width="140%" height="145%">
+                            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#4A5D45" flood-opacity="0.22" />
+                        </filter>
+                    </defs>
+
+                    <!-- Soft Ground Shadow -->
+                    <ellipse cx="205" cy="452" rx="68" ry="10" fill="rgba(74, 93, 69, 0.16)" />
+
+                    <!-- Back Broad Leaf -->
+                    <path d="M198 446 C175 360, 175 230, 225 135 C255 215, 245 345, 206 446 Z" fill="url(#leafBackGrad)" opacity="0.9" />
+                    <path d="M202 444 C195 345, 202 235, 224 142" stroke="#99B590" stroke-width="1.2" fill="none" opacity="0.5" />
+
+                    <!-- Left Lush Arching Leaf -->
+                    <path d="M196 448 C135 390, 82 295, 92 175 C145 235, 185 335, 201 448 Z" fill="url(#leafLeftGrad)" />
+                    <!-- Subtle Leaf Veins Left -->
+                    <path d="M198 446 C155 375, 118 285, 95 182" stroke="#C5D9BE" stroke-width="1.3" fill="none" opacity="0.65" />
+                    <path d="M197 446 C168 380, 138 295, 112 208" stroke="#C5D9BE" stroke-width="0.9" fill="none" opacity="0.4" />
+
+                    <!-- Right Lush Arching Leaf -->
+                    <path d="M204 448 C255 395, 318 315, 316 205 C265 255, 225 345, 200 448 Z" fill="url(#leafRightGrad)" />
+                    <!-- Subtle Leaf Veins Right -->
+                    <path d="M202 446 C242 385, 285 305, 313 212" stroke="#BDD3B6" stroke-width="1.3" fill="none" opacity="0.6" />
+                    <path d="M202 446 C230 390, 268 318, 294 235" stroke="#BDD3B6" stroke-width="0.9" fill="none" opacity="0.38" />
+
+                    <!-- Secondary Smaller Arching Stem (Right) -->
+                    <path d="M202 446 C215 365, 245 280, 298 242" stroke="url(#stemGrad)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+
+                    <!-- Main Graceful Arching Flower Stem -->
+                    <path d="M199 448 C192 340, 198 205, 268 108 C288 82, 312 68, 334 64" stroke="url(#stemGrad)" stroke-width="4.2" stroke-linecap="round" fill="none" />
+
+                    <!-- Blossom 1 (Lowest & Largest on Main Stem) -->
+                    <g class="bell-blossom" style="transform-origin: 214px 232px;">
+                        <path d="M214 232 Q196 234 190 250" stroke="#76966C" stroke-width="2" fill="none" stroke-linecap="round" />
+                        <!-- Tiny Bract Leaf -->
+                        <path d="M214 232 Q222 224 228 228 Q220 234 214 232 Z" fill="#7D9B73" />
+                        <g transform="translate(188, 248) rotate(14)" filter="url(#bellShadow)">
+                            <ellipse cx="0" cy="18" rx="13" ry="5" fill="url(#bellInnerGrad)" />
+                            <circle cx="0" cy="17" r="2.2" fill="#D9B852" />
+                            <path d="M-11 2 C-15 10, -16 18, -14 21 C-11 19, -8 21, -5 22 C-2 20, 2 20, 5 22 C8 21, 11 19, 14 21 C16 18, 15 10, 11 2 C7 -4, -7 -4, -11 2 Z" fill="url(#bellGrad)" stroke="#B8C4B4" stroke-width="1.15" />
+                        </g>
+                    </g>
+
+                    <!-- Blossom 2 (Second up Main Stem) -->
+                    <g class="bell-blossom" style="transform-origin: 230px 186px;">
+                        <path d="M230 186 Q211 187 205 203" stroke="#7D9B73" stroke-width="1.9" fill="none" stroke-linecap="round" />
+                        <path d="M230 186 Q238 179 243 183 Q236 188 230 186 Z" fill="#82A078" />
+                        <g transform="translate(203, 201) rotate(16)" filter="url(#bellShadow)">
+                            <ellipse cx="0" cy="16" rx="11.5" ry="4.5" fill="url(#bellInnerGrad)" />
+                            <circle cx="0" cy="15" r="2" fill="#D9B852" />
+                            <path d="M-10 2 C-13 9, -14 16, -12 19 C-9 17, -7 19, -4 20 C-1 18, 1 18, 4 20 C7 19, 9 17, 12 19 C14 16, 13 9, 10 2 C6 -3, -6 -3, -10 2 Z" fill="url(#bellGrad)" stroke="#B8C4B4" stroke-width="1.15" />
+                        </g>
+                    </g>
+
+                    <!-- Blossom 3 (Middle Main Stem) -->
+                    <g class="bell-blossom" style="transform-origin: 251px 143px;">
+                        <path d="M251 143 Q234 144 228 159" stroke="#85A37B" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                        <path d="M251 143 Q259 136 264 140 Q257 145 251 143 Z" fill="#89A67E" />
+                        <g transform="translate(226, 157) rotate(18)" filter="url(#bellShadow)">
+                            <ellipse cx="0" cy="15" rx="10.5" ry="4" fill="url(#bellInnerGrad)" />
+                            <circle cx="0" cy="14" r="1.8" fill="#D9B852" />
+                            <path d="M-9 2 C-12 8, -13 15, -11 17 C-8 16, -6 17, -4 18 C-1 17, 1 17, 4 18 C6 17, 8 16, 11 17 C13 15, 12 8, 9 2 C5 -3, -5 -3, -9 2 Z" fill="url(#bellGrad)" stroke="#B8C4B4" stroke-width="1.1" />
+                        </g>
+                    </g>
+
+                    <!-- Blossom 4 (Upper Main Stem) -->
+                    <g class="bell-blossom" style="transform-origin: 277px 104px;">
+                        <path d="M277 104 Q261 106 256 120" stroke="#8CA982" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                        <g transform="translate(254, 118) rotate(20)" filter="url(#bellShadow)">
+                            <ellipse cx="0" cy="13" rx="9" ry="3.5" fill="url(#bellInnerGrad)" />
+                            <circle cx="0" cy="12" r="1.6" fill="#D9B852" />
+                            <path d="M-8 1.5 C-10 7, -11 13, -9.5 15 C-7 14, -5 15, -3.5 16 C-1 15, 1 15, 3.5 16 C5 15, 7 14, 9.5 15 C11 13, 10 7, 8 1.5 C4.5 -2.5, -4.5 -2.5, -8 1.5 Z" fill="url(#bellGrad)" stroke="#B8C4B4" stroke-width="1.05" />
+                        </g>
+                    </g>
+
+                    <!-- Blossom 5 (Near Tip of Main Stem) -->
+                    <g class="bell-blossom" style="transform-origin: 306px 76px;">
+                        <path d="M306 76 Q293 79 289 91" stroke="#94B18A" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                        <g transform="translate(288, 90) rotate(22)" filter="url(#bellShadow)">
+                            <path d="M-6.5 1.5 C-8.5 6, -9 11, -7.8 13 C-6 12, -4 13, -2.8 13.5 C-1 12.8, 1 12.8, 2.8 13.5 C4 13, 6 12, 7.8 13 C9 11, 8.5 6, 6.5 1.5 C3.8 -2, -3.8 -2, -6.5 1.5 Z" fill="url(#bellGrad)" stroke="#B8C4B4" stroke-width="1" />
+                        </g>
+                    </g>
+
+                    <!-- Tiny Unopened Bud at Very Tip -->
+                    <circle cx="334" cy="64" r="4.5" fill="#FAF7F0" stroke="#A6B7A0" stroke-width="1.2" />
+
+                    <!-- Secondary Stem Blossoms (Delicate Companion Bells) -->
+                    <g class="bell-blossom" style="transform-origin: 256px 286px;">
+                        <path d="M256 286 Q244 292 242 305" stroke="#7D9B73" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                        <g transform="translate(241, 304) rotate(8)" filter="url(#bellShadow)">
+                            <ellipse cx="0" cy="13" rx="9" ry="3.5" fill="url(#bellInnerGrad)" />
+                            <path d="M-8 1.5 C-10 7, -11 13, -9.5 15 C-7 14, -5 15, -3.5 16 C-1 15, 1 15, 3.5 16 C5 15, 7 14, 9.5 15 C11 13, 10 7, 8 1.5 C4.5 -2.5, -4.5 -2.5, -8 1.5 Z" fill="url(#bellGrad)" stroke="#B8C4B4" stroke-width="1.05" />
+                        </g>
+                    </g>
+
+                    <g class="bell-blossom" style="transform-origin: 280px 258px;">
+                        <path d="M280 258 Q270 264 268 275" stroke="#8CA982" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                        <g transform="translate(267, 274) rotate(12)" filter="url(#bellShadow)">
+                            <path d="M-6.5 1.5 C-8.5 6, -9 11, -7.8 13 C-6 12, -4 13, -2.8 13.5 C-1 12.8, 1 12.8, 2.8 13.5 C4 13, 6 12, 7.8 13 C9 11, 8.5 6, 6.5 1.5 C3.8 -2, -3.8 -2, -6.5 1.5 Z" fill="url(#bellGrad)" stroke="#B8C4B4" stroke-width="1" />
+                        </g>
+                    </g>
+
+                    <circle cx="298" cy="242" r="4" fill="#FAF7F0" stroke="#A6B7A0" stroke-width="1.2" />
+                </svg>
+            </div>
+
+            <!-- Invitation Prompt -->
+            <div id="tapPromptWrapper" class="mt-4 sm:mt-6 flex flex-col items-center gap-1.5 prompt-float transition-all duration-500">
+                <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/85 border border-sage/35 shadow-[0_6px_20px_rgba(74,93,69,0.12)] text-sage-deep text-sm sm:text-base tracking-wide backdrop-blur-md group-hover:bg-sage group-hover:border-sage group-hover:text-white transition-all duration-300">
+                    <svg class="w-4 h-4 text-blush-dark group-hover:text-blush-light transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+                    </svg>
+                    <span>Tap the Lily of the Valley...</span>
+                </span>
+                <span class="text-xs text-[#4F6353] font-sans">A little 19-month surprise is waiting for you</span>
+            </div>
+        </button>
+
+        <!-- Single-Column Centered Love Letter Card (Revealed smoothly when flower is tapped) -->
+        <section id="letterRevealSection" aria-label="Monthsary Love Letter"
+            class="w-full max-w-2xl mx-auto mt-6 sm:mt-8 hidden opacity-0 translate-y-6 transition-all duration-700 ease-out">
+            
+            <article class="relative bg-cream/95 backdrop-blur-md text-sage-deep rounded-3xl letter-shadow border border-white/90 overflow-hidden px-6 py-8 sm:px-12 sm:py-12">
+                
+                <!-- Decorative Corner Botanical Accents -->
+                <div class="absolute top-0 left-0 w-36 h-36 bg-gradient-to-br from-sage-light/45 to-transparent rounded-br-full pointer-events-none"></div>
+                <div class="absolute bottom-0 right-0 w-40 h-40 bg-gradient-to-tl from-blush-light/60 to-transparent rounded-tl-full pointer-events-none"></div>
+
+                <!-- Subtle Botanical Lily Bell Watermark -->
+                <svg class="absolute top-8 right-6 w-24 h-28 text-sage/10 pointer-events-none" viewBox="0 0 100 120" fill="currentColor">
+                    <path d="M50 10 C65 35, 72 65, 62 105" stroke="currentColor" stroke-width="2.5" fill="none" />
+                    <path d="M56 32 Q42 34 38 46" stroke="currentColor" stroke-width="1.8" fill="none" />
+                    <path d="M30 46 C27 53, 27 60, 29 62 C33 60, 36 62, 39 62 C42 62, 45 60, 48 62 C50 60, 50 53, 47 46 Z" />
+                    <path d="M62 56 Q48 58 44 70" stroke="currentColor" stroke-width="1.8" fill="none" />
+                    <path d="M36 70 C33 77, 33 84, 35 86 C39 84, 42 86, 45 86 C48 86, 51 84, 54 86 C56 84, 56 77, 53 70 Z" />
+                </svg>
+
+                <!-- Centered Single-Column Letter Content -->
+                <div class="relative z-10 flex flex-col items-center text-center space-y-6">
+                    
+                    <!-- Delicate Botanical Header Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-parchment/90 border border-sage/20 text-sage-dark text-xs sm:text-sm font-sans font-medium tracking-wide">
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span>
+                        <span id="displayBadge">1 Year &amp; 7 Months Together • Lily of the Valley</span>
+                    </div>
+
+                    <!-- Main Romantic Heading -->
+                    <h1 id="displayTitle" class="font-display text-3xl sm:text-4xl md:text-[2.65rem] text-sage-deep leading-tight max-w-xl">
+                        Happy 1 yr and 7 month monthsary baby
+                    </h1>
+
+                    <!-- Delicate Botanical Divider -->
+                    <div class="flex items-center justify-center gap-3 w-full max-w-xs text-sage/60" aria-hidden="true">
+                        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-sage/35"></span>
+                        <svg class="w-5 h-5 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-2.5-4.5-6-7-6-11a6 6 0 0112 0c0 4-3.5 6.5-6 11z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9" />
+                        </svg>
+                        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-sage/35"></span>
+                    </div>
+
+                    <!-- Warm, Heartfelt Love Letter Body -->
+                    <div id="displayBody" class="max-w-xl text-left sm:text-center space-y-4 text-lg sm:text-xl leading-relaxed text-sage-deep/90 whitespace-pre-line">
+                        Nineteen months of us—filled with endless laughter, late-night calls, and all the little everyday moments that have quietly become my favorite memories.
+
+Just like the Lily of the Valley symbolizes the return of happiness, you bring warmth, comfort, and genuine happiness into every single day of my life.
+
+Thank you for loving me, growing with me, and being my favorite person through it all. Happy 1 year and 7 months, my love.
+                    </div>
+
+                    <!-- Botanical Divider before Sign-off -->
+                    <div class="w-16 h-px bg-sage/25 pt-1"></div>
+
+                    <!-- Sweet Sign-off -->
+                    <div class="space-y-1">
+                        <p id="displaySignature" class="font-display italic text-2xl sm:text-[1.65rem] text-sage-dark">
+                            Forever yours, ❤️
+                        </p>
+                    </div>
+
+                    <!-- Subtle Bottom Actions inside Letter Card -->
+                    <div class="pt-4 w-full border-t border-sage/15 flex flex-wrap items-center justify-center gap-3 font-sans">
+                        <button id="editMessageCardBtn" type="button"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-parchment hover:bg-sage-light/60 text-sage-dark border border-sage/25 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+                            </svg>
+                            <span>Edit Message</span>
+                        </button>
+
+                        <button id="bloomAgainBtn" type="button"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/80 hover:bg-blush-light/60 text-sage-dark border border-sage/20 text-xs sm:text-sm transition-colors cursor-pointer">
+                            <svg class="w-3.5 h-3.5 text-blush-dark" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+                            </svg>
+                            <span>Bloom again</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Text-Only Customize & Save Modal -->
+    <div id="customizeModal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-6 bg-sage-deep/40 backdrop-blur-md opacity-0 transition-opacity duration-300">
+        <div id="customizeCard" class="relative w-full max-w-xl max-h-[90vh] bg-cream text-sage-deep rounded-3xl shadow-2xl border border-white/90 overflow-hidden flex flex-col transform scale-95 transition-all duration-300 font-sans">
+            
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-5 sm:px-7 pt-5 pb-3.5 border-b border-sage/15 bg-parchment/50">
+                <div>
+                    <h2 class="font-display text-xl sm:text-2xl text-sage-deep">Customize Your Wording</h2>
+                    <p class="text-xs text-sage-dark/80 mt-0.5">Personalize every line and download a ready-to-share HTML file.</p>
+                </div>
+                <button id="closeCustomizeBtn" type="button" aria-label="Close customize modal"
+                    class="p-2 rounded-full bg-white/80 hover:bg-blush-light text-sage-dark transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Scrollable Text-Only Form -->
+            <div class="overflow-y-auto custom-scroll p-5 sm:p-7 space-y-4">
+                <div>
+                    <label for="inputTopQuote" class="block text-xs font-medium text-sage-dark mb-1">Top Quote (Above Flower)</label>
+                    <input id="inputTopQuote" type="text"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/25 text-sage-deep focus:outline-none focus:border-sage text-sm" />
+                </div>
+
+                <div>
+                    <label for="inputBadge" class="block text-xs font-medium text-sage-dark mb-1">Badge Text</label>
+                    <input id="inputBadge" type="text"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/25 text-sage-deep focus:outline-none focus:border-sage text-sm" />
+                </div>
+
+                <div>
+                    <label for="inputTitle" class="block text-xs font-medium text-sage-dark mb-1">Main Heading</label>
+                    <input id="inputTitle" type="text"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/25 text-sage-deep focus:outline-none focus:border-sage text-sm" />
+                </div>
+
+                <div>
+                    <label for="inputBody" class="block text-xs font-medium text-sage-dark mb-1">Love Letter Message</label>
+                    <textarea id="inputBody" rows="6"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/25 text-sage-deep focus:outline-none focus:border-sage text-sm leading-relaxed"></textarea>
+                </div>
+
+                <div>
+                    <label for="inputSignature" class="block text-xs font-medium text-sage-dark mb-1">Sign-off / Signature</label>
+                    <input id="inputSignature" type="text"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/25 text-sage-deep focus:outline-none focus:border-sage text-sm" />
+                </div>
+
+                <div class="pt-1 flex items-center justify-between">
+                    <button id="resetDefaultsBtn" type="button"
+                        class="text-xs text-blush-dark hover:underline cursor-pointer">
+                        Reset to default wording
+                    </button>
                 </div>
             </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="px-5 sm:px-7 py-4 bg-parchment/75 border-t border-sage/15 flex flex-wrap items-center justify-end gap-2.5">
+                <button id="applyChangesBtn" type="button"
+                    class="px-4 py-2.5 rounded-full bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-medium shadow-xs transition-colors cursor-pointer">
+                    Apply Changes
+                </button>
+                <button id="downloadShareHtmlBtn" type="button"
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-sage-deep hover:bg-sage-dark text-cream text-xs sm:text-sm font-medium shadow-xs transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                    </svg>
+                    <span>Download Ready-to-Share HTML</span>
+                </button>
+            </div>
         </div>
-    </section>
+    </div>
 
-    <!-- FOOTER -->
-    <footer class="py-12 text-center text-slate-400 text-sm relative z-10">
-        <p>Made with all my love, just for you 🤍</p>
-    </footer>
+    <!-- Toast Notification Banner (Replaces alert/confirm) -->
+    <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-sage-deep text-cream border border-white/15 text-xs sm:text-sm font-sans shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+        Saved!
+    </div>
 
-    <!-- FLOATING HEARTS GENERATOR SCRIPT -->
     <script>
-        function createHeart() {
-            const container = document.getElementById('hearts-container');
-            const heart = document.createElement('div');
-            heart.classList.add('floating-heart');
-            heart.innerHTML = '❤️';
-            
-            const randomX = Math.random() * 100;
-            const randomSize = Math.random() * 1.5 + 0.8;
-            const randomDuration = Math.random() * 4 + 6;
-            
-            heart.style.left = randomX + 'vw';
-            heart.style.fontSize = randomSize + 'rem';
-            heart.style.animationDuration = randomDuration + 's';
-            
-            container.appendChild(heart);
-            
-            setTimeout(() => {
-                heart.remove();
-            }, randomDuration * 1000);
+        /**
+         * ============================================================================
+         * LILY OF THE VALLEY KEEPSAKE EXPERIENCE (LETTER-ONLY EDITION)
+         * Handles:
+         * 1. Ambient Canvas Animation (Sunlight Motes, Golden Sparkles & Burst Petals)
+         * 2. Interactive Flower Bloom & Smooth Reveal of the Love Letter Card
+         * 3. Text-Only Customize & Save Modal + Single-File HTML Export
+         * ============================================================================
+         */
+
+        /* __BAKED_DATA_START__ */
+        const DEFAULT_DATA = {
+            topQuote: "19 months of happiness with you...",
+            badge: "1 Year & 7 Months Together • Lily of the Valley",
+            title: "Happy 1 yr and 7 month monthsary baby",
+            body: `Nineteen months of us—filled with endless laughter, late-night calls, and all the little everyday moments that have quietly become my favorite memories.\n\nJust like the Lily of the Valley symbolizes the return of happiness, you bring warmth, comfort, and genuine happiness into every single day of my life.\n\nThank you for loving me, growing with me, and being my favorite person through it all. Happy 1 year and 7 months, my love.`,
+            signature: "Forever yours, ❤️"
+        };
+        /* __BAKED_DATA_END__ */
+
+        const STORAGE_KEY = "lily_of_the_valley_19m_letter_only_v1";
+
+        function loadKeepsakeData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return { ...DEFAULT_DATA };
+                const parsed = JSON.parse(raw);
+                return {
+                    topQuote: parsed.topQuote || DEFAULT_DATA.topQuote,
+                    badge: parsed.badge || DEFAULT_DATA.badge,
+                    title: parsed.title || DEFAULT_DATA.title,
+                    body: parsed.body || DEFAULT_DATA.body,
+                    signature: parsed.signature || DEFAULT_DATA.signature
+                };
+            } catch (err) {
+                return { ...DEFAULT_DATA };
+            }
         }
 
-        setInterval(createHeart, 600);
+        function saveKeepsakeData(data) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (err) {
+                // Ignore storage quota errors silently
+            }
+        }
+
+        let keepsakeData = loadKeepsakeData();
+        let isLetterRevealed = false;
+        let petalBurstActive = false;
+
+        // DOM Elements
+        const lilyButton = document.getElementById("lilyButton");
+        const flowerGraphic = document.getElementById("flowerGraphic");
+        const tapPromptWrapper = document.getElementById("tapPromptWrapper");
+        const letterRevealSection = document.getElementById("letterRevealSection");
+        const editMessageCardBtn = document.getElementById("editMessageCardBtn");
+        const bloomAgainBtn = document.getElementById("bloomAgainBtn");
+
+        const displayTopQuote = document.getElementById("displayTopQuote");
+        const displayBadge = document.getElementById("displayBadge");
+        const displayTitle = document.getElementById("displayTitle");
+        const displayBody = document.getElementById("displayBody");
+        const displaySignature = document.getElementById("displaySignature");
+
+        const openCustomizeDirectBtn = document.getElementById("openCustomizeDirectBtn");
+        const customizeModal = document.getElementById("customizeModal");
+        const customizeCard = document.getElementById("customizeCard");
+        const closeCustomizeBtn = document.getElementById("closeCustomizeBtn");
+
+        const inputTopQuote = document.getElementById("inputTopQuote");
+        const inputBadge = document.getElementById("inputBadge");
+        const inputTitle = document.getElementById("inputTitle");
+        const inputBody = document.getElementById("inputBody");
+        const inputSignature = document.getElementById("inputSignature");
+
+        const applyChangesBtn = document.getElementById("applyChangesBtn");
+        const downloadShareHtmlBtn = document.getElementById("downloadShareHtmlBtn");
+        const resetDefaultsBtn = document.getElementById("resetDefaultsBtn");
+        const toastBanner = document.getElementById("toastBanner");
+
+        // Toast Helper
+        let toastTimer = null;
+        function showToast(message) {
+            toastBanner.textContent = message;
+            toastBanner.classList.remove("opacity-0");
+            toastBanner.classList.add("opacity-100");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastBanner.classList.remove("opacity-100");
+                toastBanner.classList.add("opacity-0");
+            }, 3400);
+        }
+
+        // Format top quote cleanly with curly quotes if not already wrapped
+        function formatQuoteDisplay(rawQuote) {
+            const cleaned = (rawQuote || DEFAULT_DATA.topQuote).trim().replace(/^[“"]|[”"]$/g, "");
+            return `“${cleaned}”`;
+        }
+
+        // Render Text into Page
+        function renderKeepsakeView() {
+            displayTopQuote.textContent = formatQuoteDisplay(keepsakeData.topQuote);
+            displayBadge.textContent = keepsakeData.badge || DEFAULT_DATA.badge;
+            displayTitle.textContent = keepsakeData.title || DEFAULT_DATA.title;
+            displayBody.textContent = keepsakeData.body || DEFAULT_DATA.body;
+            displaySignature.textContent = keepsakeData.signature || DEFAULT_DATA.signature;
+        }
+
+        // Trigger Flower Bloom + Smoothly Reveal Love Letter Card
+        function triggerFlowerBloomAndReveal() {
+            flowerGraphic.classList.remove("bloom-active");
+            void flowerGraphic.offsetWidth;
+            flowerGraphic.classList.add("bloom-active");
+
+            spawnCelebrationBurst();
+            petalBurstActive = true;
+
+            if (!isLetterRevealed) {
+                isLetterRevealed = true;
+                letterRevealSection.classList.remove("hidden");
+                requestAnimationFrame(() => {
+                    letterRevealSection.classList.remove("opacity-0", "translate-y-6");
+                    letterRevealSection.classList.add("opacity-100", "translate-y-0");
+                });
+
+                setTimeout(() => {
+                    letterRevealSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }, 220);
+            } else {
+                letterRevealSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        }
+
+        // Open Customize Modal
+        function openCustomizeModal() {
+            inputTopQuote.value = (keepsakeData.topQuote || DEFAULT_DATA.topQuote).replace(/^[“"]|[”"]$/g, "");
+            inputBadge.value = keepsakeData.badge;
+            inputTitle.value = keepsakeData.title;
+            inputBody.value = keepsakeData.body;
+            inputSignature.value = keepsakeData.signature;
+
+            customizeModal.classList.remove("hidden");
+            customizeModal.classList.add("flex");
+            requestAnimationFrame(() => {
+                customizeModal.classList.remove("opacity-0");
+                customizeModal.classList.add("opacity-100");
+                customizeCard.classList.remove("scale-95");
+                customizeCard.classList.add("scale-100");
+            });
+        }
+
+        // Close Customize Modal
+        function closeCustomizeModal() {
+            customizeModal.classList.remove("opacity-100");
+            customizeModal.classList.add("opacity-0");
+            customizeCard.classList.remove("scale-100");
+            customizeCard.classList.add("scale-95");
+            setTimeout(() => {
+                customizeModal.classList.add("hidden");
+                customizeModal.classList.remove("flex");
+            }, 260);
+        }
+
+        // Sync inputs to state & save
+        function syncInputsToState() {
+            keepsakeData = {
+                topQuote: inputTopQuote.value.trim() || DEFAULT_DATA.topQuote,
+                badge: inputBadge.value.trim() || DEFAULT_DATA.badge,
+                title: inputTitle.value.trim() || DEFAULT_DATA.title,
+                body: inputBody.value.trim() || DEFAULT_DATA.body,
+                signature: inputSignature.value.trim() || DEFAULT_DATA.signature
+            };
+            saveKeepsakeData(keepsakeData);
+            renderKeepsakeView();
+        }
+
+        // Export clean, self-contained single-file HTML with custom wording baked into DEFAULT_DATA
+        function exportReadyToShareHtml() {
+            syncInputsToState();
+
+            try {
+                const docClone = document.documentElement.cloneNode(true);
+
+                // Ensure customize modal starts closed in exported file
+                const clonedModal = docClone.querySelector("#customizeModal");
+                if (clonedModal) {
+                    clonedModal.classList.add("hidden", "opacity-0");
+                    clonedModal.classList.remove("flex", "opacity-100");
+                }
+                const clonedCard = docClone.querySelector("#customizeCard");
+                if (clonedCard) {
+                    clonedCard.classList.add("scale-95");
+                    clonedCard.classList.remove("scale-100");
+                }
+                // Ensure letter card starts hidden until she taps the Lily of the Valley
+                const clonedLetter = docClone.querySelector("#letterRevealSection");
+                if (clonedLetter) {
+                    clonedLetter.classList.add("hidden", "opacity-0", "translate-y-6");
+                    clonedLetter.classList.remove("opacity-100", "translate-y-0");
+                }
+                const clonedToast = docClone.querySelector("#toastBanner");
+                if (clonedToast) {
+                    clonedToast.classList.add("opacity-0");
+                    clonedToast.classList.remove("opacity-100");
+                }
+
+                let fullHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+
+                // Bake customized wording directly into DEFAULT_DATA
+                const bakedBlock = `/* __BAKED_DATA_START__ */\n        const DEFAULT_DATA = ${JSON.stringify(keepsakeData, null, 12)};\n        /* __BAKED_DATA_END__ */`;
+                fullHtml = fullHtml.replace(/\/\* __BAKED_DATA_START__ \*\/[\s\S]*?\/\* __BAKED_DATA_END__ \*\//, () => bakedBlock);
+
+                // Use a fresh storage key in the exported copy so baked wording is always shown
+                const exportKey = "lily_19m_letter_shared_" + Date.now();
+                fullHtml = fullHtml.replace(/const STORAGE_KEY = "[^"]+";/, `const STORAGE_KEY = "${exportKey}";`);
+
+                const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "index.html";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+                showToast("Downloaded index.html! Ready to upload to Netlify Drop, Tiiny.host, or GitHub Pages ♥");
+            } catch (err) {
+                showToast("Could not export file in this preview environment.");
+            }
+        }
+
+        // Event Listeners
+        lilyButton.addEventListener("click", triggerFlowerBloomAndReveal);
+        bloomAgainBtn.addEventListener("click", () => {
+            flowerGraphic.classList.remove("bloom-active");
+            void flowerGraphic.offsetWidth;
+            flowerGraphic.classList.add("bloom-active");
+            spawnCelebrationBurst();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        openCustomizeDirectBtn.addEventListener("click", openCustomizeModal);
+        editMessageCardBtn.addEventListener("click", openCustomizeModal);
+        closeCustomizeBtn.addEventListener("click", closeCustomizeModal);
+
+        customizeModal.addEventListener("click", (e) => {
+            if (e.target === customizeModal) {
+                closeCustomizeModal();
+            }
+        });
+
+        applyChangesBtn.addEventListener("click", () => {
+            syncInputsToState();
+            closeCustomizeModal();
+            if (!isLetterRevealed) {
+                triggerFlowerBloomAndReveal();
+            }
+            showToast("Changes applied ♥");
+        });
+
+        downloadShareHtmlBtn.addEventListener("click", exportReadyToShareHtml);
+
+        resetDefaultsBtn.addEventListener("click", () => {
+            keepsakeData = { ...DEFAULT_DATA };
+            saveKeepsakeData(keepsakeData);
+            inputTopQuote.value = DEFAULT_DATA.topQuote;
+            inputBadge.value = DEFAULT_DATA.badge;
+            inputTitle.value = DEFAULT_DATA.title;
+            inputBody.value = DEFAULT_DATA.body;
+            inputSignature.value = DEFAULT_DATA.signature;
+            renderKeepsakeView();
+            showToast("Reset to default 1 yr & 7 month wording");
+        });
+
+        /**
+         * ============================================================================
+         * AMBIENT MORNING GARDEN CANVAS (Sunlight Motes, Golden Sparkles & Petals)
+         * ============================================================================
+         */
+        const canvas = document.getElementById("ambientCanvas");
+        const ctx = canvas.getContext("2d");
+        let width = 0;
+        let height = 0;
+        let sunlightMotes = [];
+        let burstParticles = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        class SunlightMote {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : height + 20;
+                this.radius = 2 + Math.random() * 3.2;
+                this.vx = (Math.random() - 0.5) * 0.35;
+                this.vy = -0.15 - Math.random() * 0.3;
+                this.phase = Math.random() * Math.PI * 2;
+                this.phaseSpeed = 0.015 + Math.random() * 0.022;
+                const palette = [
+                    "232, 188, 102", // warm golden sunlight
+                    "134, 166, 126", // soft botanical sage
+                    "224, 165, 165"  // delicate morning blush
+                ];
+                this.hue = palette[Math.floor(Math.random() * palette.length)];
+            }
+            update() {
+                this.x += this.vx + Math.sin(this.phase) * 0.25;
+                this.y += this.vy;
+                this.phase += this.phaseSpeed;
+                if (this.y < -20 || this.x < -20 || this.x > width + 20) {
+                    this.reset(false);
+                }
+            }
+            draw() {
+                const alpha = 0.22 + (Math.sin(this.phase) + 1) * 0.24;
+                ctx.save();
+                ctx.beginPath();
+                const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius * 4.5);
+                grad.addColorStop(0, `rgba(${this.hue}, ${alpha})`);
+                grad.addColorStop(1, `rgba(${this.hue}, 0)`);
+                ctx.fillStyle = grad;
+                ctx.arc(this.x, this.y, this.radius * 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class PetalParticle {
+            constructor(x, y, isBurst = false) {
+                this.x = x;
+                this.y = y;
+                this.isBurst = isBurst;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = isBurst ? (1.5 + Math.random() * 4.8) : (0.3 + Math.random() * 0.6);
+                this.vx = isBurst ? Math.cos(angle) * speed : (Math.random() - 0.5) * 0.8;
+                this.vy = isBurst ? Math.sin(angle) * speed - 1.5 : (0.4 + Math.random() * 0.7);
+                this.size = 4.5 + Math.random() * 5;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.05;
+                this.alpha = 0.95;
+                const roll = Math.random();
+                this.type = roll < 0.5 ? "petal" : (roll < 0.8 ? "sparkle" : "heart");
+                this.color = this.type === "petal" ? "#F7E5E5" : (this.type === "sparkle" ? "#E8BC66" : "#DF9B9B");
+            }
+            update() {
+                this.x += this.vx + Math.sin(this.rotation) * 0.35;
+                this.y += this.vy;
+                if (this.isBurst) {
+                    this.vx *= 0.97;
+                    this.vy += 0.04;
+                    this.alpha -= 0.011;
+                } else {
+                    this.alpha -= 0.0025;
+                }
+                this.rotation += this.rotSpeed;
+            }
+            draw() {
+                if (this.alpha <= 0) return;
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+
+                if (this.type === "petal") {
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (this.type === "sparkle") {
+                    const s = this.size * 0.7;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -s);
+                    ctx.quadraticCurveTo(0, 0, s, 0);
+                    ctx.quadraticCurveTo(0, 0, 0, s);
+                    ctx.quadraticCurveTo(0, 0, -s, 0);
+                    ctx.quadraticCurveTo(0, 0, 0, -s);
+                    ctx.fill();
+                } else {
+                    const s = this.size * 0.55;
+                    ctx.beginPath();
+                    ctx.moveTo(0, s);
+                    ctx.bezierCurveTo(-s * 1.6, -s * 0.4, -s * 0.6, -s * 1.5, 0, -s * 0.5);
+                    ctx.bezierCurveTo(s * 0.6, -s * 1.5, s * 1.6, -s * 0.4, 0, s);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initAmbientParticles() {
+            sunlightMotes = [];
+            const count = Math.min(44, Math.floor((width * height) / 24000));
+            for (let i = 0; i < count; i++) {
+                sunlightMotes.push(new SunlightMote());
+            }
+        }
+
+        function spawnCelebrationBurst() {
+            const rect = lilyButton.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            for (let i = 0; i < 42; i++) {
+                burstParticles.push(new PetalParticle(centerX, centerY, true));
+            }
+        }
+
+        function animateAmbient() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (const m of sunlightMotes) {
+                m.update();
+                m.draw();
+            }
+
+            if (petalBurstActive && Math.random() < 0.08 && burstParticles.length < 70) {
+                burstParticles.push(new PetalParticle(Math.random() * width, -10, false));
+            }
+
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const p = burstParticles[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0 || p.y > height + 30) {
+                    burstParticles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateAmbient);
+        }
+
+        window.onload = () => {
+            initAmbientParticles();
+            renderKeepsakeView();
+            animateAmbient();
+        };
     </script>
 </body>
 </html>
